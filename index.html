@@ -266,9 +266,9 @@
   </ul>
   <div style="display:flex;align-items:center;gap:.8rem;">
     <div class="lang-switcher">
-      <button class="lang-btn active" onclick="setLang('nl')">NL</button>
-      <button class="lang-btn" onclick="setLang('en')">EN</button>
-      <button class="lang-btn" onclick="setLang('fr')">FR</button>
+      <button class="lang-btn active" onclick="setLang(event,'nl')">NL</button>
+      <button class="lang-btn" onclick="setLang(event,'en')">EN</button>
+      <button class="lang-btn" onclick="setLang(event,'fr')">FR</button>
     </div>
     <button class="nav-cta" id="nav-cta-btn" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Plan een sessie</button>
   </div>
@@ -603,10 +603,10 @@
 <script>
   // Scroll reveal
   const obs = new IntersectionObserver(
-    e => e.forEach(x => { if (x.isIntersecting) x.target.classList.add('on'); }),
+    entries => entries.forEach(x => { if (x.isIntersecting) x.target.classList.add("on"); }),
     { threshold: 0.07 }
   );
-  document.querySelectorAll('.rev').forEach(r => obs.observe(r));
+  document.querySelectorAll(".rev").forEach(r => obs.observe(r));
  
   // Foto upload
   function laadFoto(input, id) {
@@ -614,257 +614,262 @@
     const reader = new FileReader();
     reader.onload = e => {
       const ph = document.getElementById(id);
-      ph.style.border = 'none';
-      ph.style.background = 'transparent';
+      ph.style.border = "none";
+      ph.style.background = "transparent";
       ph.innerHTML = `<img src="${e.target.result}" style="width:100%;height:100%;object-fit:cover;position:absolute;inset:0;" />`;
     };
     reader.readAsDataURL(input.files[0]);
   }
  
-  // Tab switch (thuis sectie)
+  // Tab switch
   function switchTab(tab) {
-    document.querySelectorAll('.kit-tab').forEach((t, i) => {
-      t.classList.toggle('active', (i === 0 && tab === 'kit') || (i === 1 && tab === 'gym'));
+    document.querySelectorAll(".kit-tab").forEach((t, i) => {
+      t.classList.toggle("active", (i === 0 && tab === "kit") || (i === 1 && tab === "gym"));
     });
-    document.getElementById('panel-kit').classList.toggle('active', tab === 'kit');
-    document.getElementById('panel-gym').classList.toggle('active', tab === 'gym');
+    document.getElementById("panel-kit").classList.toggle("active", tab === "kit");
+    document.getElementById("panel-gym").classList.toggle("active", tab === "gym");
   }
  
   // ═══════════════════════════════════════
-  //  VOLLEDIGE VERTALINGEN
+  //  VERTALINGEN — NL / EN / FR
   // ═══════════════════════════════════════
   const i18n = {
     nl: {
-      navCta:'Plan een sessie',
-      heroTitle:'Bereik je <em>Maximum</em>.',heroTagline:'Maximum resultaat. Maximum flexibel. Maximum persoonlijk.',
-      heroSub:'Begeleiding door Max Boas — bij jou thuis, in het park, in de studio of voor jouw bedrijf. Altijd op jouw tempo, altijd met jouw doelen centraal.',
-      overMaxLbl:'Wie is Max?',overMaxTitle:'Hoi, ik ben<br>Max Boas.',
-      overMaxP1:'Als personal trainer in Amsterdam help ik mensen die <strong>écht resultaat willen</strong> — niet ergens volgend jaar, maar nu. Ik geloof in <strong>slim trainen, consistent doen</strong> en een aanpak die bij jouw leven past.',
-      overMaxP2:'Ik kom naar jou toe, train met je buiten of verwelkom je in onze studio in Oost. Alles wat je nodig hebt breng ik mee — inclusief een trainingskit die ik speciaal voor jou samenstel voor minder dan honderd euro, en die we <strong>elke sessie hergebruiken</strong>.',
-      overMaxP3:'<strong>Mijn aanpak is maximum persoonlijk.</strong> Geen standaard schema's, geen groepstraining. Jij staat centraal — jouw doelen, jouw tempo, jouw leven.',
-      overMaxCta:'Train met Max →',overMaxSign:'Hoi, ik ben<br>Max Boas.',
-      vmLbl:'Wat ik aanbied',vmTitle:'Vier manieren om<br>maximum te trainen',
-      vm1Naam:'Bij jou thuis',vm1Desc:'Max komt naar jou toe met een complete kit — eenmalig samengesteld voor onder de €100, elke sessie hergebruikt.',vm1Link:'Bekijk details',
-      vm2Naam:'In het park',vm2Desc:'1 op 1 of samen met vrienden en familie. Frisse lucht en natuur als motivatie.',vm2Link:'Bekijk details',
-      vm3Naam:'Studio · Oost',vm3Desc:'Privé studio in Amsterdam Oost. Kleine bezetting, maximum focus en het meest moderne apparatuur.',vm3Link:'Bekijk details',
-      vm4Naam:'Voor bedrijven',vm4Desc:'Groepstraining op locatie voor 1 tot 10 personen. Max brengt alle apparatuur mee.',vm4Link:'Bekijk details',
-      thuisBadge:'01 · Thuistraining',thuisTitle:'Bij jou thuis',
-      thuisDesc:'Max komt naar jou toe. Heb je al een home gym? Geweldig — dan werken we daarmee. Nog geen apparatuur? Max stelt een complete kit samen voor onder de €100, brengt hem elke training mee.',
-      thuisTab1:'Kit van Max (<€100)',thuisTab2:'Eigen home gym',
-      thuisKitNote:'Max stelt de kit persoonlijk samen en brengt hem elke training mee. Jij hoeft alleen maar op te komen dagen.',
-      thuisGym1:'Max werkt met alle gangbare apparatuur — barbell, kabelmachine, dumbbells, alles.',
-      thuisGym2:'Hij analyseert jouw gym en stelt een optimaal schema op voor wat jij hebt.',
-      thuisGym3:'Geen onnodige aanschaf — maximum resultaat met wat er al staat.',
-      thuisGym4:'Je eigen gym, zijn expertise. De perfecte combinatie.',
-      thuisCta:'Plan thuistraining →',thuisAdres:'📍 Heel Amsterdam',
-      parkBadge:'02 · Buiten trainen',parkTitle:'In het park',
-      parkDesc:'Trainen in de buitenlucht — alleen of samen met vrienden en familie. Max begeleidt individuele sessies en kleine groepjes in de mooiste parken van Amsterdam.',
-      park1on1Title:'1 op 1',park1on1Desc:'Volledig persoonlijke aandacht, maximum resultaat. Jij en Max, gefocust op jouw doelen.',
-      parkGroepTitle:'Met vrienden & familie',parkGroepDesc:'Train samen, motiveer elkaar. Max past de sessie aan op het niveau van de groep.',
-      parkCta:'Plan parksessie →',parkAdres:'📍 Amsterdam West, Zuid & Oost',
-      studioBadge:'03 · Studio Amsterdam Oost',studioTitle:'Maximum Fit<br>Studio · Oost',
-      studioDesc:'Een privé studio in het hart van Amsterdam Oost. Kleine bezetting — volledig voor jou gereserveerd. Uitgerust met het meest moderne fitnessapparatuur.',
-      studioV1:'Privé — de studio is volledig voor jou gereserveerd tijdens jouw sessie',
-      studioV2:'Het nieuwste en meest moderne fitnessapparatuur beschikbaar',
-      studioV3:'Kleine, rustige omgeving — geen drukke sportschoolsfeer',
-      studioV4:'Vaste locatie in Amsterdam Oost, goed bereikbaar',
-      studioV5:'Ideaal voor wie serieus wil trainen zonder afleiding',
-      studioCta:'Boek studiosessie →',studioAdres:'🏢 Exacte adres op afspraak · Amsterdam Oost',
-      bedrijfBadge:'04 · Bedrijfsfitness',bedrijfTitle:'Voor<br>bedrijven',
-      bedrijfDesc:'Wil jij jouw team fitter, energieker en productiever maken? Max verzorgt groepstraining op locatie voor 1 tot 10 personen. Hij brengt alle benodigde apparatuur mee.',
-      bedrijfV1:'Max brengt alle apparatuur mee — geen investeringen voor het bedrijf',
-      bedrijfV2:'Training op jullie kantoor, bedrijfslocatie of buitenruimte',
-      bedrijfV3:'Ideaal als teambuildingactiviteit of wekelijks vast programma',
-      bedrijfV4:'Aanpasbaar aan alle fitnessniveaus binnen de groep',
-      bedrijfV5:'Maatwerk schema per persoon, ook in groepsverband',
-      bedrijfCta:'Vraag offerte aan →',bedrijfAdres:'📍 Heel Amsterdam & omgeving',
-      contactLbl:'Contact',contactTitle:'Klaar voor<br>maximum<br>resultaat?',
-      contactDesc:'Plan een gratis kennismakingssessie van 20 minuten met Max Boas. We bespreken jouw doelen en welke locatie het beste bij jou past.',
-      contactL1:'Locatie',contactV1:'Amsterdam (heel de stad + studio Oost)',
-      contactL2:'Email',contactV2:'max@maximumfit.nl',
-      contactL3:'WhatsApp / bellen',contactV3:'+31 6 00 00 00 00',
-      fNaam:'Naam',fNaamPh:'Jouw volledige naam',fEmail:'Email',fEmailPh:'jouw@email.nl',
-      fLocatie:'Type sessie',
-      fOpt1:'Bij mij thuis — kit van Max (<€100)',fOpt2:'Bij mij thuis — eigen home gym',
-      fOpt3:'In het park',fOpt4:'Maximum Fit Studio · Amsterdam Oost',fOpt5:'Bedrijfsfitness / groepstraining',
-      fDoelen:'Jouw doelen',fDoelenPh:'Vertel Max over je fitnessdoelen, groepsgrootte, eventuele blessures...',
-      fSubmit:'Stuur bericht →',
-      footerCopy:'© 2026 Maximum Fit — Personal Training door Max Boas · Amsterdam',
+      navCta: "Plan een sessie",
+      heroTitle: "Bereik je <em>Maximum</em>.",
+      heroTagline: "Maximum resultaat. Maximum flexibel. Maximum persoonlijk.",
+      heroSub: "Begeleiding door Max Boas — bij jou thuis, in het park, in de studio of voor jouw bedrijf. Altijd op jouw tempo, altijd met jouw doelen centraal.",
+      overMaxLbl: "Wie is Max?",
+      overMaxTitle: "Hoi, ik ben<br>Max Boas.",
+      overMaxP1: "Als personal trainer in Amsterdam help ik mensen die <strong>écht resultaat willen</strong> — niet ergens volgend jaar, maar nu. Ik geloof in <strong>slim trainen, consistent doen</strong> en een aanpak die bij jouw leven past.",
+      overMaxP2: "Ik kom naar jou toe, train met je buiten of verwelkom je in onze studio in Oost. Alles wat je nodig hebt breng ik mee — inclusief een kit die ik samenstel voor minder dan honderd euro, die we <strong>elke sessie hergebruiken</strong>.",
+      overMaxP3: "<strong>Mijn aanpak is maximum persoonlijk.</strong> Geen standaard schema's, geen groepstraining. Jij staat centraal — jouw doelen, jouw tempo, jouw leven.",
+      overMaxCta: "Train met Max →",
+      overMaxSign: "Hoi, ik ben<br>Max Boas.",
+      vmLbl: "Wat ik aanbied",
+      vmTitle: "Vier manieren om<br>maximum te trainen",
+      vm1Naam: "Bij jou thuis", vm1Desc: "Max komt naar jou toe met een complete kit — eenmalig samengesteld voor onder de €100, elke sessie hergebruikt.", vm1Link: "Bekijk details",
+      vm2Naam: "In het park", vm2Desc: "1 op 1 of samen met vrienden en familie. Frisse lucht en natuur als motivatie.", vm2Link: "Bekijk details",
+      vm3Naam: "Studio · Oost", vm3Desc: "Privé studio in Amsterdam Oost. Kleine bezetting, maximum focus en het meest moderne apparatuur.", vm3Link: "Bekijk details",
+      vm4Naam: "Voor bedrijven", vm4Desc: "Groepstraining op locatie voor 1 tot 10 personen. Max brengt alle apparatuur mee.", vm4Link: "Bekijk details",
+      thuisBadge: "01 · Thuistraining", thuisTitle: "Bij jou thuis",
+      thuisDesc: "Max komt naar jou toe. Heb je al een home gym? Geweldig — dan werken we daarmee. Nog geen apparatuur? Max stelt een complete kit samen voor onder de €100.",
+      thuisTab1: "Kit van Max (<€100)", thuisTab2: "Eigen home gym",
+      thuisKitNote: "Max stelt de kit persoonlijk samen en brengt hem elke training mee. Jij hoeft alleen maar op te komen dagen.",
+      thuisGym1: "Max werkt met alle gangbare apparatuur — barbell, kabelmachine, dumbbells, alles.",
+      thuisGym2: "Hij analyseert jouw gym en stelt een optimaal schema op voor wat jij hebt.",
+      thuisGym3: "Geen onnodige aanschaf — maximum resultaat met wat er al staat.",
+      thuisGym4: "Je eigen gym, zijn expertise. De perfecte combinatie.",
+      thuisCta: "Plan thuistraining →", thuisAdres: "📍 Heel Amsterdam",
+      parkBadge: "02 · Buiten trainen", parkTitle: "In het park",
+      parkDesc: "Trainen in de buitenlucht — alleen of samen met vrienden en familie. Max begeleidt individuele sessies en kleine groepjes in de mooiste parken van Amsterdam.",
+      park1on1Title: "1 op 1", park1on1Desc: "Volledig persoonlijke aandacht, maximum resultaat. Jij en Max, gefocust op jouw doelen.",
+      parkGroepTitle: "Met vrienden & familie", parkGroepDesc: "Train samen, motiveer elkaar. Max past de sessie aan op het niveau van de groep.",
+      parkCta: "Plan parksessie →", parkAdres: "📍 Amsterdam West, Zuid & Oost",
+      studioBadge: "03 · Studio Amsterdam Oost", studioTitle: "Maximum Fit<br>Studio · Oost",
+      studioDesc: "Een privé studio in het hart van Amsterdam Oost. Kleine bezetting — volledig voor jou gereserveerd. Uitgerust met het meest moderne fitnessapparatuur.",
+      studioV1: "Privé — de studio is volledig voor jou gereserveerd tijdens jouw sessie",
+      studioV2: "Het nieuwste en meest moderne fitnessapparatuur beschikbaar",
+      studioV3: "Kleine, rustige omgeving — geen drukke sportschoolsfeer",
+      studioV4: "Vaste locatie in Amsterdam Oost, goed bereikbaar",
+      studioV5: "Ideaal voor wie serieus wil trainen zonder afleiding",
+      studioCta: "Boek studiosessie →", studioAdres: "🏢 Exacte adres op afspraak · Amsterdam Oost",
+      bedrijfBadge: "04 · Bedrijfsfitness", bedrijfTitle: "Voor<br>bedrijven",
+      bedrijfDesc: "Wil jij jouw team fitter, energieker en productiever maken? Max verzorgt groepstraining op locatie voor 1 tot 10 personen. Hij brengt alle benodigde apparatuur mee.",
+      bedrijfV1: "Max brengt alle apparatuur mee — geen investeringen voor het bedrijf",
+      bedrijfV2: "Training op jullie kantoor, bedrijfslocatie of buitenruimte",
+      bedrijfV3: "Ideaal als teambuildingactiviteit of wekelijks vast programma",
+      bedrijfV4: "Aanpasbaar aan alle fitnessniveaus binnen de groep",
+      bedrijfV5: "Maatwerk schema per persoon, ook in groepsverband",
+      bedrijfCta: "Vraag offerte aan →", bedrijfAdres: "📍 Heel Amsterdam & omgeving",
+      contactLbl: "Contact", contactTitle: "Klaar voor<br>maximum<br>resultaat?",
+      contactDesc: "Plan een gratis kennismakingssessie van 20 minuten met Max Boas. We bespreken jouw doelen en welke locatie het beste bij jou past.",
+      contactL1: "Locatie", contactV1: "Amsterdam (heel de stad + studio Oost)",
+      contactL2: "Email", contactV2: "max@maximumfit.nl",
+      contactL3: "WhatsApp / bellen", contactV3: "+31 6 00 00 00 00",
+      fNaam: "Naam", fNaamPh: "Jouw volledige naam",
+      fEmail: "Email", fEmailPh: "jouw@email.nl",
+      fLocatie: "Type sessie",
+      fOpt1: "Bij mij thuis — kit van Max (<€100)", fOpt2: "Bij mij thuis — eigen home gym",
+      fOpt3: "In het park", fOpt4: "Maximum Fit Studio · Amsterdam Oost", fOpt5: "Bedrijfsfitness / groepstraining",
+      fDoelen: "Jouw doelen", fDoelenPh: "Vertel Max over je fitnessdoelen, groepsgrootte, eventuele blessures...",
+      fSubmit: "Stuur bericht →",
+      footerCopy: "© 2026 Maximum Fit — Personal Training door Max Boas · Amsterdam"
     },
     en: {
-      navCta:'Book a session',
-      heroTitle:'Reach your <em>Maximum</em>.',heroTagline:'Maximum results. Maximum flexibility. Maximum personal.',
-      heroSub:'Personal coaching by Max Boas — at your home, in the park, in the studio or for your company. Always at your pace, always with your goals at the centre.',
-      overMaxLbl:'Who is Max?',overMaxTitle:'Hi, I'm<br>Max Boas.',
-      overMaxP1:'As a personal trainer in Amsterdam I help people who want <strong>real results</strong> — not sometime next year, but now. I believe in <strong>smart training, staying consistent</strong> and an approach that fits your life.',
-      overMaxP2:'I come to you, train with you outside or welcome you in our studio in Oost. Everything you need I bring — including a kit I put together for under a hundred euros, which we <strong>reuse every session</strong>.',
-      overMaxP3:'<strong>My approach is maximum personal.</strong> No standard programmes, no group training where you're just a number. You are central — your goals, your pace, your life.',
-      overMaxCta:'Train with Max →',overMaxSign:'Hi, I'm<br>Max Boas.',
-      vmLbl:'What I offer',vmTitle:'Four ways to train<br>at your maximum',
-      vm1Naam:'At your home',vm1Desc:'Max comes to you with a complete training kit — assembled once for under €100, reused every session. No membership, no hassle.',vm1Link:'See details',
-      vm2Naam:'In the park',vm2Desc:'1 on 1 or with friends and family. Fresh air and nature as motivation.',vm2Link:'See details',
-      vm3Naam:'Studio · Oost',vm3Desc:'Private studio in Amsterdam Oost. Small capacity, maximum focus and the most modern equipment.',vm3Link:'See details',
-      vm4Naam:'For companies',vm4Desc:'Group training on location for 1 to 10 people. Max brings all the equipment.',vm4Link:'See details',
-      thuisBadge:'01 · Home training',thuisTitle:'At your home',
-      thuisDesc:'Max comes to you. Already have a home gym? Great — we'll work with that. No equipment yet? Max assembles a complete kit for under €100, brings it every training.',
-      thuisTab1:'Kit by Max (<€100)',thuisTab2:'Own home gym',
-      thuisKitNote:'Max personally assembles the kit and brings it every training. You just need to show up.',
-      thuisGym1:'Max works with all common equipment — barbell, cable machine, dumbbells, everything.',
-      thuisGym2:'He analyses your gym and creates an optimal programme for what you have.',
-      thuisGym3:'No unnecessary purchases — maximum results with what's already there.',
-      thuisGym4:'Your gym, his expertise. The perfect combination.',
-      thuisCta:'Plan home training →',thuisAdres:'📍 All of Amsterdam',
-      parkBadge:'02 · Outdoor training',parkTitle:'In the park',
-      parkDesc:'Training in the open air — alone or with friends and family. Max coaches individual sessions and small groups in the most beautiful parks of Amsterdam.',
-      park1on1Title:'1 on 1',park1on1Desc:'Fully personal attention, maximum results. You and Max, focused on your goals.',
-      parkGroepTitle:'With friends & family',parkGroepDesc:'Train together, motivate each other. Max adapts the session to the group's level.',
-      parkCta:'Plan park session →',parkAdres:'📍 Amsterdam West, South & East',
-      studioBadge:'03 · Studio Amsterdam Oost',studioTitle:'Maximum Fit<br>Studio · Oost',
-      studioDesc:'A private studio in the heart of Amsterdam Oost. Small capacity — fully reserved for you. Equipped with the most modern fitness equipment.',
-      studioV1:'Private — the studio is fully reserved for you during your session',
-      studioV2:'The newest and most modern fitness equipment available',
-      studioV3:'Small, quiet environment — no busy gym atmosphere',
-      studioV4:'Fixed location in Amsterdam Oost, easily accessible',
-      studioV5:'Ideal for those who want to train seriously without distractions',
-      studioCta:'Book studio session →',studioAdres:'🏢 Exact address on appointment · Amsterdam Oost',
-      bedrijfBadge:'04 · Corporate fitness',bedrijfTitle:'For<br>companies',
-      bedrijfDesc:'Want to make your team fitter, more energetic and more productive? Max provides group training on location for 1 to 10 people. He brings all the equipment.',
-      bedrijfV1:'Max brings all equipment — no investment needed from the company',
-      bedrijfV2:'Training at your office, company location or outdoor space',
-      bedrijfV3:'Perfect as a team building activity or weekly regular programme',
-      bedrijfV4:'Adaptable to all fitness levels within the group',
-      bedrijfV5:'Custom schedule per person, even in group settings',
-      bedrijfCta:'Request a quote →',bedrijfAdres:'📍 All of Amsterdam & surrounding area',
-      contactLbl:'Contact',contactTitle:'Ready for<br>maximum<br>results?',
-      contactDesc:'Book a free 20-minute introductory session with Max Boas. We'll discuss your goals and which location suits you best.',
-      contactL1:'Location',contactV1:'Amsterdam (whole city + studio Oost)',
-      contactL2:'Email',contactV2:'max@maximumfit.nl',
-      contactL3:'WhatsApp / call',contactV3:'+31 6 00 00 00 00',
-      fNaam:'Name',fNaamPh:'Your full name',fEmail:'Email',fEmailPh:'your@email.com',
-      fLocatie:'Type of session',
-      fOpt1:'At my home — kit by Max (<€100)',fOpt2:'At my home — own home gym',
-      fOpt3:'In the park',fOpt4:'Maximum Fit Studio · Amsterdam Oost',fOpt5:'Corporate fitness / group training',
-      fDoelen:'Your goals',fDoelenPh:'Tell Max about your fitness goals, group size, any injuries or questions...',
-      fSubmit:'Send message →',
-      footerCopy:'© 2026 Maximum Fit — Personal Training by Max Boas · Amsterdam',
+      navCta: "Book a session",
+      heroTitle: "Reach your <em>Maximum</em>.",
+      heroTagline: "Maximum results. Maximum flexibility. Maximum personal.",
+      heroSub: "Personal coaching by Max Boas — at your home, in the park, in the studio or for your company. Always at your pace, always with your goals at the centre.",
+      overMaxLbl: "Who is Max?",
+      overMaxTitle: "Hi, I'm<br>Max Boas.",
+      overMaxP1: "As a personal trainer in Amsterdam I help people who want <strong>real results</strong> — not sometime next year, but now. I believe in <strong>smart training, staying consistent</strong> and an approach that fits your life.",
+      overMaxP2: "I come to you, train with you outside or welcome you in our studio in Oost. Everything you need I bring — including a kit I put together for under a hundred euros, which we <strong>reuse every session</strong>.",
+      overMaxP3: "<strong>My approach is maximum personal.</strong> No standard programmes, no group training where you are just a number. You are central — your goals, your pace, your life.",
+      overMaxCta: "Train with Max →",
+      overMaxSign: "Hi, I'm<br>Max Boas.",
+      vmLbl: "What I offer",
+      vmTitle: "Four ways to train<br>at your maximum",
+      vm1Naam: "At your home", vm1Desc: "Max comes to you with a complete kit — assembled once for under €100, reused every session. No membership, no hassle.", vm1Link: "See details",
+      vm2Naam: "In the park", vm2Desc: "1 on 1 or with friends and family. Fresh air and nature as motivation.", vm2Link: "See details",
+      vm3Naam: "Studio · Oost", vm3Desc: "Private studio in Amsterdam Oost. Small capacity, maximum focus and the most modern equipment.", vm3Link: "See details",
+      vm4Naam: "For companies", vm4Desc: "Group training on location for 1 to 10 people. Max brings all the equipment.", vm4Link: "See details",
+      thuisBadge: "01 · Home training", thuisTitle: "At your home",
+      thuisDesc: "Max comes to you. Already have a home gym? Great — we will work with that. No equipment yet? Max assembles a complete kit for under €100.",
+      thuisTab1: "Kit by Max (<€100)", thuisTab2: "Own home gym",
+      thuisKitNote: "Max personally assembles the kit and brings it every training. You just need to show up.",
+      thuisGym1: "Max works with all common equipment — barbell, cable machine, dumbbells, everything.",
+      thuisGym2: "He analyses your gym and creates an optimal programme for what you have.",
+      thuisGym3: "No unnecessary purchases — maximum results with what is already there.",
+      thuisGym4: "Your gym, his expertise. The perfect combination.",
+      thuisCta: "Plan home training →", thuisAdres: "📍 All of Amsterdam",
+      parkBadge: "02 · Outdoor training", parkTitle: "In the park",
+      parkDesc: "Training in the open air — alone or with friends and family. Max coaches individual sessions and small groups in the most beautiful parks of Amsterdam.",
+      park1on1Title: "1 on 1", park1on1Desc: "Fully personal attention, maximum results. You and Max, focused on your goals.",
+      parkGroepTitle: "With friends & family", parkGroepDesc: "Train together, motivate each other. Max adapts the session to the level of the group.",
+      parkCta: "Plan park session →", parkAdres: "📍 Amsterdam West, South & East",
+      studioBadge: "03 · Studio Amsterdam Oost", studioTitle: "Maximum Fit<br>Studio · Oost",
+      studioDesc: "A private studio in the heart of Amsterdam Oost. Small capacity — fully reserved for you. Equipped with the most modern fitness equipment.",
+      studioV1: "Private — the studio is fully reserved for you during your session",
+      studioV2: "The newest and most modern fitness equipment available",
+      studioV3: "Small, quiet environment — no busy gym atmosphere",
+      studioV4: "Fixed location in Amsterdam Oost, easily accessible",
+      studioV5: "Ideal for those who want to train seriously without distractions",
+      studioCta: "Book studio session →", studioAdres: "🏢 Exact address on appointment · Amsterdam Oost",
+      bedrijfBadge: "04 · Corporate fitness", bedrijfTitle: "For<br>companies",
+      bedrijfDesc: "Want to make your team fitter, more energetic and more productive? Max provides group training on location for 1 to 10 people. He brings all the equipment.",
+      bedrijfV1: "Max brings all equipment — no investment needed from the company",
+      bedrijfV2: "Training at your office, company location or outdoor space",
+      bedrijfV3: "Perfect as a team building activity or weekly regular programme",
+      bedrijfV4: "Adaptable to all fitness levels within the group",
+      bedrijfV5: "Custom schedule per person, even in group settings",
+      bedrijfCta: "Request a quote →", bedrijfAdres: "📍 All of Amsterdam & surrounding area",
+      contactLbl: "Contact", contactTitle: "Ready for<br>maximum<br>results?",
+      contactDesc: "Book a free 20-minute introductory session with Max Boas. We will discuss your goals and which location suits you best.",
+      contactL1: "Location", contactV1: "Amsterdam (whole city + studio Oost)",
+      contactL2: "Email", contactV2: "max@maximumfit.nl",
+      contactL3: "WhatsApp / call", contactV3: "+31 6 00 00 00 00",
+      fNaam: "Name", fNaamPh: "Your full name",
+      fEmail: "Email", fEmailPh: "your@email.com",
+      fLocatie: "Type of session",
+      fOpt1: "At my home — kit by Max (<€100)", fOpt2: "At my home — own home gym",
+      fOpt3: "In the park", fOpt4: "Maximum Fit Studio · Amsterdam Oost", fOpt5: "Corporate fitness / group training",
+      fDoelen: "Your goals", fDoelenPh: "Tell Max about your fitness goals, group size, any injuries or questions...",
+      fSubmit: "Send message →",
+      footerCopy: "© 2026 Maximum Fit — Personal Training by Max Boas · Amsterdam"
     },
     fr: {
-      navCta:'Réserver une séance',
-      heroTitle:'Atteignez votre <em>Maximum</em>.',heroTagline:'Résultats maximum. Flexibilité maximum. Personnel maximum.',
-      heroSub:'Coaching personnel par Max Boas — chez vous, dans le parc, en studio ou pour votre entreprise. Toujours à votre rythme, toujours centré sur vos objectifs.',
-      overMaxLbl:'Qui est Max ?',overMaxTitle:'Bonjour, je suis<br>Max Boas.',
-      overMaxP1:'En tant que personal trainer à Amsterdam, j'aide les personnes qui veulent de <strong>vrais résultats</strong> — pas dans un an, mais maintenant. Je crois en <strong>un entraînement intelligent, une pratique régulière</strong> et une approche adaptée à votre vie.',
-      overMaxP2:'Je me déplace chez vous, m'entraîne avec vous en plein air ou vous accueille dans notre studio à Oost. Tout ce dont vous avez besoin, je l'apporte — y compris un kit que j'assemble pour moins de cent euros, que nous <strong>réutilisons à chaque séance</strong>.',
-      overMaxP3:'<strong>Mon approche est maximum personnelle.</strong> Pas de programmes standards, pas d'entraînement en groupe où vous êtes un numéro. Vous êtes au centre — vos objectifs, votre rythme, votre vie.',
-      overMaxCta:'S'entraîner avec Max →',overMaxSign:'Bonjour, je suis<br>Max Boas.',
-      vmLbl:'Ce que je propose',vmTitle:'Quatre façons de<br>s'entraîner au maximum',
-      vm1Naam:'Chez vous',vm1Desc:'Max vient chez vous avec un kit complet — assemblé une fois pour moins de 100 €, réutilisé à chaque séance.',vm1Link:'Voir les détails',
-      vm2Naam:'Dans le parc',vm2Desc:'1 contre 1 ou avec des amis et de la famille. Air frais et nature comme motivation.',vm2Link:'Voir les détails',
-      vm3Naam:'Studio · Oost',vm3Desc:'Studio privé à Amsterdam Oost. Petite capacité, concentration maximum et équipements modernes.',vm3Link:'Voir les détails',
-      vm4Naam:'Pour les entreprises',vm4Desc:'Entraînement en groupe sur place pour 1 à 10 personnes. Max apporte tout l'équipement.',vm4Link:'Voir les détails',
-      thuisBadge:'01 · Entraînement à domicile',thuisTitle:'Chez vous',
-      thuisDesc:'Max vient chez vous. Vous avez déjà une salle de sport ? Parfait. Pas encore d'équipement ? Max assemble un kit complet pour moins de 100 €, l'apporte à chaque entraînement.',
-      thuisTab1:'Kit de Max (<100 €)',thuisTab2:'Propre home gym',
-      thuisKitNote:'Max assemble personnellement le kit et l'apporte à chaque entraînement. Vous n'avez qu'à vous présenter.',
-      thuisGym1:'Max travaille avec tous les équipements courants — barre, machine à câbles, haltères, tout.',
-      thuisGym2:'Il analyse votre salle et crée un programme optimal pour ce que vous avez.',
-      thuisGym3:'Pas d'achats inutiles — résultats maximum avec ce qui est déjà là.',
-      thuisGym4:'Votre salle, son expertise. La combinaison parfaite.',
-      thuisCta:'Planifier séance à domicile →',thuisAdres:'📍 Tout Amsterdam',
-      parkBadge:'02 · Entraînement en plein air',parkTitle:'Dans le parc',
-      parkDesc:'Entraînement en plein air — seul ou avec des amis et de la famille. Max encadre des séances individuelles et des petits groupes dans les plus beaux parcs d'Amsterdam.',
-      park1on1Title:'1 contre 1',park1on1Desc:'Attention entièrement personnelle, résultats maximum. Vous et Max, concentrés sur vos objectifs.',
-      parkGroepTitle:'Avec amis & famille',parkGroepDesc:'Entraînez-vous ensemble, motivez-vous mutuellement. Max adapte la séance au niveau du groupe.',
-      parkCta:'Planifier séance parc →',parkAdres:'📍 Amsterdam Ouest, Sud & Est',
-      studioBadge:'03 · Studio Amsterdam Oost',studioTitle:'Maximum Fit<br>Studio · Oost',
-      studioDesc:'Un studio privé au cœur d'Amsterdam Oost. Petite capacité — entièrement réservé pour vous. Équipé des équipements de fitness les plus modernes.',
-      studioV1:'Privé — le studio est entièrement réservé pour vous pendant votre séance',
-      studioV2:'Les équipements de fitness les plus récents et modernes disponibles',
-      studioV3:'Environnement calme et intime — pas d'atmosphère de salle bondée',
-      studioV4:'Lieu fixe à Amsterdam Oost, facilement accessible',
-      studioV5:'Idéal pour ceux qui veulent s'entraîner sérieusement sans distractions',
-      studioCta:'Réserver séance studio →',studioAdres:'🏢 Adresse exacte sur rendez-vous · Amsterdam Oost',
-      bedrijfBadge:'04 · Fitness entreprise',bedrijfTitle:'Pour les<br>entreprises',
-      bedrijfDesc:'Vous souhaitez rendre votre équipe plus en forme et productive ? Max propose des entraînements en groupe sur place pour 1 à 10 personnes. Il apporte tout l'équipement.',
-      bedrijfV1:'Max apporte tout l'équipement — aucun investissement de l'entreprise',
-      bedrijfV2:'Entraînement dans vos bureaux, sur site ou en extérieur',
-      bedrijfV3:'Idéal comme activité de team building ou programme hebdomadaire',
-      bedrijfV4:'Adaptable à tous les niveaux de forme physique du groupe',
-      bedrijfV5:'Programme sur mesure par personne, même en groupe',
-      bedrijfCta:'Demander un devis →',bedrijfAdres:'📍 Tout Amsterdam & environs',
-      contactLbl:'Contact',contactTitle:'Prêt pour un<br>maximum de<br>résultats ?',
-      contactDesc:'Planifiez une séance de découverte gratuite de 20 minutes avec Max Boas. Nous discuterons de vos objectifs et du lieu qui vous convient.',
-      contactL1:'Lieu',contactV1:'Amsterdam (toute la ville + studio Oost)',
-      contactL2:'Email',contactV2:'max@maximumfit.nl',
-      contactL3:'WhatsApp / appel',contactV3:'+31 6 00 00 00 00',
-      fNaam:'Nom',fNaamPh:'Votre nom complet',fEmail:'Email',fEmailPh:'votre@email.fr',
-      fLocatie:'Type de séance',
-      fOpt1:'Chez moi — kit de Max (<100 €)',fOpt2:'Chez moi — propre home gym',
-      fOpt3:'Dans le parc',fOpt4:'Maximum Fit Studio · Amsterdam Oost',fOpt5:'Fitness entreprise / entraînement en groupe',
-      fDoelen:'Vos objectifs',fDoelenPh:'Parlez à Max de vos objectifs, taille du groupe, éventuelles blessures...',
-      fSubmit:'Envoyer le message →',
-      footerCopy:'© 2026 Maximum Fit — Personal Training par Max Boas · Amsterdam',
+      navCta: "Réserver une séance",
+      heroTitle: "Atteignez votre <em>Maximum</em>.",
+      heroTagline: "Résultats maximum. Flexibilité maximum. Personnel maximum.",
+      heroSub: "Coaching personnel par Max Boas — chez vous, dans le parc, en studio ou pour votre entreprise. Toujours à votre rythme, toujours centré sur vos objectifs.",
+      overMaxLbl: "Qui est Max ?",
+      overMaxTitle: "Bonjour, je suis<br>Max Boas.",
+      overMaxP1: "En tant que personal trainer à Amsterdam, j'aide les personnes qui veulent de <strong>vrais résultats</strong> — pas dans un an, mais maintenant. Je crois en <strong>un entraînement intelligent, une pratique régulière</strong> et une approche adaptée à votre vie.",
+      overMaxP2: "Je me déplace chez vous, m'entraîne avec vous en plein air ou vous accueille dans notre studio à Oost. Tout ce dont vous avez besoin, je l'apporte — y compris un kit que j'assemble pour moins de cent euros, que nous <strong>réutilisons à chaque séance</strong>.",
+      overMaxP3: "<strong>Mon approche est maximum personnelle.</strong> Pas de programmes standards, pas d'entraînement en groupe. Vous êtes au centre — vos objectifs, votre rythme, votre vie.",
+      overMaxCta: "S'entraîner avec Max →",
+      overMaxSign: "Bonjour, je suis<br>Max Boas.",
+      vmLbl: "Ce que je propose",
+      vmTitle: "Quatre façons de<br>s'entraîner au maximum",
+      vm1Naam: "Chez vous", vm1Desc: "Max vient chez vous avec un kit complet — assemblé une fois pour moins de 100 €, réutilisé à chaque séance.", vm1Link: "Voir les détails",
+      vm2Naam: "Dans le parc", vm2Desc: "1 contre 1 ou avec des amis et de la famille. Air frais et nature comme motivation.", vm2Link: "Voir les détails",
+      vm3Naam: "Studio · Oost", vm3Desc: "Studio privé à Amsterdam Oost. Petite capacité, concentration maximum et équipements modernes.", vm3Link: "Voir les détails",
+      vm4Naam: "Pour les entreprises", vm4Desc: "Entraînement en groupe sur place pour 1 à 10 personnes. Max apporte tout le matériel.", vm4Link: "Voir les détails",
+      thuisBadge: "01 · Entraînement à domicile", thuisTitle: "Chez vous",
+      thuisDesc: "Max vient chez vous. Vous avez une salle de sport ? Parfait. Pas encore de matériel ? Max assemble un kit complet pour moins de 100 €.",
+      thuisTab1: "Kit de Max (<100 €)", thuisTab2: "Propre home gym",
+      thuisKitNote: "Max assemble personnellement le kit et l'apporte à chaque entraînement. Vous n'avez qu'à vous présenter.",
+      thuisGym1: "Max travaille avec tous les équipements courants — barre, machine à câbles, haltères, tout.",
+      thuisGym2: "Il analyse votre salle et crée un programme optimal pour ce que vous avez.",
+      thuisGym3: "Pas d'achats inutiles — résultats maximum avec ce qui est déjà là.",
+      thuisGym4: "Votre salle, son expertise. La combinaison parfaite.",
+      thuisCta: "Planifier séance à domicile →", thuisAdres: "📍 Tout Amsterdam",
+      parkBadge: "02 · Entraînement en plein air", parkTitle: "Dans le parc",
+      parkDesc: "Entraînement en plein air — seul ou avec des amis et de la famille. Max encadre des séances individuelles et des petits groupes dans les plus beaux parcs d'Amsterdam.",
+      park1on1Title: "1 contre 1", park1on1Desc: "Attention entièrement personnelle, résultats maximum. Vous et Max, concentrés sur vos objectifs.",
+      parkGroepTitle: "Avec amis & famille", parkGroepDesc: "Entraînez-vous ensemble, motivez-vous mutuellement. Max adapte la séance au niveau du groupe.",
+      parkCta: "Planifier séance parc →", parkAdres: "📍 Amsterdam Ouest, Sud & Est",
+      studioBadge: "03 · Studio Amsterdam Oost", studioTitle: "Maximum Fit<br>Studio · Oost",
+      studioDesc: "Un studio privé au coeur d'Amsterdam Oost. Petite capacité — entièrement réservé pour vous. Équipé des équipements de fitness les plus modernes.",
+      studioV1: "Privé — le studio est entièrement réservé pour vous pendant votre séance",
+      studioV2: "Les équipements de fitness les plus récents et modernes disponibles",
+      studioV3: "Environnement calme et intime — pas d'atmosphère de salle bondée",
+      studioV4: "Lieu fixe à Amsterdam Oost, facilement accessible",
+      studioV5: "Idéal pour ceux qui veulent s'entraîner sérieusement sans distractions",
+      studioCta: "Réserver séance studio →", studioAdres: "🏢 Adresse exacte sur rendez-vous · Amsterdam Oost",
+      bedrijfBadge: "04 · Fitness entreprise", bedrijfTitle: "Pour les<br>entreprises",
+      bedrijfDesc: "Vous souhaitez rendre votre équipe plus en forme et productive ? Max propose des entraînements en groupe sur place pour 1 à 10 personnes. Il apporte tout le matériel.",
+      bedrijfV1: "Max apporte tout le matériel — aucun investissement de l'entreprise",
+      bedrijfV2: "Entraînement dans vos bureaux, sur site ou en extérieur",
+      bedrijfV3: "Idéal comme activité de team building ou programme hebdomadaire",
+      bedrijfV4: "Adaptable à tous les niveaux de forme physique du groupe",
+      bedrijfV5: "Programme sur mesure par personne, même en groupe",
+      bedrijfCta: "Demander un devis →", bedrijfAdres: "📍 Tout Amsterdam & environs",
+      contactLbl: "Contact", contactTitle: "Prêt pour un<br>maximum de<br>résultats ?",
+      contactDesc: "Planifiez une séance de découverte gratuite de 20 minutes avec Max Boas. Nous discuterons de vos objectifs et du lieu qui vous convient.",
+      contactL1: "Lieu", contactV1: "Amsterdam (toute la ville + studio Oost)",
+      contactL2: "Email", contactV2: "max@maximumfit.nl",
+      contactL3: "WhatsApp / appel", contactV3: "+31 6 00 00 00 00",
+      fNaam: "Nom", fNaamPh: "Votre nom complet",
+      fEmail: "Email", fEmailPh: "votre@email.fr",
+      fLocatie: "Type de séance",
+      fOpt1: "Chez moi — kit de Max (<100 €)", fOpt2: "Chez moi — propre home gym",
+      fOpt3: "Dans le parc", fOpt4: "Maximum Fit Studio · Amsterdam Oost", fOpt5: "Fitness entreprise / groupe",
+      fDoelen: "Vos objectifs", fDoelenPh: "Parlez à Max de vos objectifs, taille du groupe, éventuelles blessures...",
+      fSubmit: "Envoyer le message →",
+      footerCopy: "© 2026 Maximum Fit — Personal Training par Max Boas · Amsterdam"
     }
   };
  
-  function setLang(lang) {
-    document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
-    event.target.classList.add('active');
+  function setLang(e, lang) {
+    document.querySelectorAll(".lang-btn").forEach(b => b.classList.remove("active"));
+    e.target.classList.add("active");
     const t = i18n[lang];
-    const s = (id,v) => { const el=document.getElementById(id); if(el&&v!==undefined) el.textContent=v; };
-    const h = (id,v) => { const el=document.getElementById(id); if(el&&v!==undefined) el.innerHTML=v; };
-    const a = (id,at,v) => { const el=document.getElementById(id); if(el&&v!==undefined) el.setAttribute(at,v); };
+    const s = (id, v) => { const el = document.getElementById(id); if (el && v !== undefined) el.textContent = v; };
+    const h = (id, v) => { const el = document.getElementById(id); if (el && v !== undefined) el.innerHTML = v; };
+    const a = (id, at, v) => { const el = document.getElementById(id); if (el && v !== undefined) el.setAttribute(at, v); };
  
-    // NAV
-    s('nav-cta-btn',t.navCta);
-    document.querySelectorAll('#nav-links a').forEach(el => { if(el.dataset[lang]) el.textContent=el.dataset[lang]; });
-    // HERO
-    h('hero-title',t.heroTitle); s('hero-tagline',t.heroTagline);
-    const sub=document.querySelector('.hero-sub'); if(sub) sub.textContent=t.heroSub;
-    // OVER MAX
-    s('over-max-lbl',t.overMaxLbl); h('over-max-title',t.overMaxTitle);
-    h('over-max-p1',t.overMaxP1); h('over-max-p2',t.overMaxP2); h('over-max-p3',t.overMaxP3);
-    s('over-max-cta',t.overMaxCta); h('over-max-sign',t.overMaxSign);
-    // VIER MANIEREN
-    s('vm-lbl',t.vmLbl); h('vm-title',t.vmTitle);
-    s('vm1-naam',t.vm1Naam); h('vm1-desc',t.vm1Desc); s('vm1-link',t.vm1Link);
-    s('vm2-naam',t.vm2Naam); h('vm2-desc',t.vm2Desc); s('vm2-link',t.vm2Link);
-    s('vm3-naam',t.vm3Naam); h('vm3-desc',t.vm3Desc); s('vm3-link',t.vm3Link);
-    s('vm4-naam',t.vm4Naam); h('vm4-desc',t.vm4Desc); s('vm4-link',t.vm4Link);
-    // THUIS
-    s('thuis-badge',t.thuisBadge); s('thuis-title',t.thuisTitle); s('thuis-desc',t.thuisDesc);
-    s('thuis-tab1',t.thuisTab1); s('thuis-tab2',t.thuisTab2); s('thuis-kit-note',t.thuisKitNote);
-    s('thuis-gym1',t.thuisGym1); s('thuis-gym2',t.thuisGym2); s('thuis-gym3',t.thuisGym3); s('thuis-gym4',t.thuisGym4);
-    s('thuis-cta',t.thuisCta); s('thuis-adres',t.thuisAdres);
-    // PARK
-    s('park-badge',t.parkBadge); s('park-title',t.parkTitle); s('park-desc',t.parkDesc);
-    s('park-1on1-title',t.park1on1Title); s('park-1on1-desc',t.park1on1Desc);
-    s('park-groep-title',t.parkGroepTitle); s('park-groep-desc',t.parkGroepDesc);
-    s('park-cta',t.parkCta); s('park-adres',t.parkAdres);
-    // STUDIO
-    s('studio-badge',t.studioBadge); h('studio-title',t.studioTitle); s('studio-desc',t.studioDesc);
-    s('studio-v1',t.studioV1); s('studio-v2',t.studioV2); s('studio-v3',t.studioV3);
-    s('studio-v4',t.studioV4); s('studio-v5',t.studioV5);
-    s('studio-cta',t.studioCta); s('studio-adres',t.studioAdres);
-    // BEDRIJVEN
-    s('bedrijf-badge',t.bedrijfBadge); h('bedrijf-title',t.bedrijfTitle); s('bedrijf-desc',t.bedrijfDesc);
-    s('bedrijf-v1',t.bedrijfV1); s('bedrijf-v2',t.bedrijfV2); s('bedrijf-v3',t.bedrijfV3);
-    s('bedrijf-v4',t.bedrijfV4); s('bedrijf-v5',t.bedrijfV5);
-    s('bedrijf-cta',t.bedrijfCta); s('bedrijf-adres',t.bedrijfAdres);
-    // CONTACT
-    s('contact-lbl',t.contactLbl); h('contact-title',t.contactTitle); s('contact-desc',t.contactDesc);
-    s('contact-l1',t.contactL1); s('contact-v1',t.contactV1);
-    s('contact-l2',t.contactL2); s('contact-v2',t.contactV2);
-    s('contact-l3',t.contactL3); s('contact-v3',t.contactV3);
-    s('f-naam-lbl',t.fNaam); a('f-naam','placeholder',t.fNaamPh);
-    s('f-email-lbl',t.fEmail); a('f-email','placeholder',t.fEmailPh);
-    s('f-locatie-lbl',t.fLocatie);
-    s('f-opt1',t.fOpt1); s('f-opt2',t.fOpt2); s('f-opt3',t.fOpt3); s('f-opt4',t.fOpt4); s('f-opt5',t.fOpt5);
-    s('f-doelen-lbl',t.fDoelen); a('f-doelen','placeholder',t.fDoelenPh);
-    s('f-submit',t.fSubmit);
-    // FOOTER
-    s('f-copy',t.footerCopy);
-    document.documentElement.lang=lang;
+    s("nav-cta-btn", t.navCta);
+    document.querySelectorAll("#nav-links a").forEach(el => { if (el.dataset[lang]) el.textContent = el.dataset[lang]; });
+    h("hero-title", t.heroTitle); s("hero-tagline", t.heroTagline);
+    const sub = document.querySelector(".hero-sub"); if (sub) sub.textContent = t.heroSub;
+    s("over-max-lbl", t.overMaxLbl); h("over-max-title", t.overMaxTitle);
+    h("over-max-p1", t.overMaxP1); h("over-max-p2", t.overMaxP2); h("over-max-p3", t.overMaxP3);
+    s("over-max-cta", t.overMaxCta); h("over-max-sign", t.overMaxSign);
+    s("vm-lbl", t.vmLbl); h("vm-title", t.vmTitle);
+    s("vm1-naam", t.vm1Naam); h("vm1-desc", t.vm1Desc); s("vm1-link", t.vm1Link);
+    s("vm2-naam", t.vm2Naam); h("vm2-desc", t.vm2Desc); s("vm2-link", t.vm2Link);
+    s("vm3-naam", t.vm3Naam); h("vm3-desc", t.vm3Desc); s("vm3-link", t.vm3Link);
+    s("vm4-naam", t.vm4Naam); h("vm4-desc", t.vm4Desc); s("vm4-link", t.vm4Link);
+    s("thuis-badge", t.thuisBadge); s("thuis-title", t.thuisTitle); s("thuis-desc", t.thuisDesc);
+    s("thuis-tab1", t.thuisTab1); s("thuis-tab2", t.thuisTab2); s("thuis-kit-note", t.thuisKitNote);
+    s("thuis-gym1", t.thuisGym1); s("thuis-gym2", t.thuisGym2); s("thuis-gym3", t.thuisGym3); s("thuis-gym4", t.thuisGym4);
+    s("thuis-cta", t.thuisCta); s("thuis-adres", t.thuisAdres);
+    s("park-badge", t.parkBadge); s("park-title", t.parkTitle); s("park-desc", t.parkDesc);
+    s("park-1on1-title", t.park1on1Title); s("park-1on1-desc", t.park1on1Desc);
+    s("park-groep-title", t.parkGroepTitle); s("park-groep-desc", t.parkGroepDesc);
+    s("park-cta", t.parkCta); s("park-adres", t.parkAdres);
+    s("studio-badge", t.studioBadge); h("studio-title", t.studioTitle); s("studio-desc", t.studioDesc);
+    s("studio-v1", t.studioV1); s("studio-v2", t.studioV2); s("studio-v3", t.studioV3);
+    s("studio-v4", t.studioV4); s("studio-v5", t.studioV5);
+    s("studio-cta", t.studioCta); s("studio-adres", t.studioAdres);
+    s("bedrijf-badge", t.bedrijfBadge); h("bedrijf-title", t.bedrijfTitle); s("bedrijf-desc", t.bedrijfDesc);
+    s("bedrijf-v1", t.bedrijfV1); s("bedrijf-v2", t.bedrijfV2); s("bedrijf-v3", t.bedrijfV3);
+    s("bedrijf-v4", t.bedrijfV4); s("bedrijf-v5", t.bedrijfV5);
+    s("bedrijf-cta", t.bedrijfCta); s("bedrijf-adres", t.bedrijfAdres);
+    s("contact-lbl", t.contactLbl); h("contact-title", t.contactTitle); s("contact-desc", t.contactDesc);
+    s("contact-l1", t.contactL1); s("contact-v1", t.contactV1);
+    s("contact-l2", t.contactL2); s("contact-v2", t.contactV2);
+    s("contact-l3", t.contactL3); s("contact-v3", t.contactV3);
+    s("f-naam-lbl", t.fNaam); a("f-naam", "placeholder", t.fNaamPh);
+    s("f-email-lbl", t.fEmail); a("f-email", "placeholder", t.fEmailPh);
+    s("f-locatie-lbl", t.fLocatie);
+    s("f-opt1", t.fOpt1); s("f-opt2", t.fOpt2); s("f-opt3", t.fOpt3); s("f-opt4", t.fOpt4); s("f-opt5", t.fOpt5);
+    s("f-doelen-lbl", t.fDoelen); a("f-doelen", "placeholder", t.fDoelenPh);
+    s("f-submit", t.fSubmit);
+    s("f-copy", t.footerCopy);
+    document.documentElement.lang = lang;
   }
 </script>
 <!-- WhatsApp floating button -->
@@ -884,6 +889,3 @@
  
 </body>
 </html>
- 
-
-
